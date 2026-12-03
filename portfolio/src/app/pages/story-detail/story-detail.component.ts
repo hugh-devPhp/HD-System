@@ -5,15 +5,11 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { Marked } from 'marked';
 import { PortfolioApiService, Writing } from '../../services/portfolio-api.service';
-import { SeoService, DEFAULT_SEO } from '../../services/seo.service';
+import { SeoService } from '../../services/seo.service';
+import { I18nService } from '../../services/i18n.service';
+import { TranslatePipe } from '../../services/translate.pipe';
+import { TranslationKey } from '../../services/translations';
 import { environment } from '../../../environments/environment';
-
-const TYPE_LABELS: Record<Writing['type'], string> = {
-  film_idea: 'Film Idea',
-  script:    'Script',
-  synopsis:  'Synopsis',
-  article:   'Article',
-};
 
 // The page title is the only <h1>: Markdown headings are shifted one level down
 const markdown = new Marked({
@@ -28,7 +24,7 @@ const markdown = new Marked({
 @Component({
   selector: 'app-story-detail',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, TranslatePipe],
   templateUrl: "./story-detail.component.html",
   styleUrls: ["./story-detail.component.scss"]
 })
@@ -36,6 +32,7 @@ export class StoryDetailComponent {
   private route = inject(ActivatedRoute);
   private api = inject(PortfolioApiService);
   private seo = inject(SeoService);
+  i18n = inject(I18nService);
 
   story = signal<Writing | null>(null);
   notFound = signal(false);
@@ -82,8 +79,8 @@ export class StoryDetailComponent {
       } else {
         this.notFound.set(true);
         this.seo.update({
-          title: 'Story not found — HD',
-          description: DEFAULT_SEO.description,
+          title: this.i18n.t('seo.storyNotFound'),
+          description: this.i18n.t('seo.description'),
           path: `/stories/${id}`,
           noindex: true,
         });
@@ -91,8 +88,8 @@ export class StoryDetailComponent {
     });
   }
 
-  typeLabel(type: Writing['type']): string {
-    return TYPE_LABELS[type] ?? type;
+  typeKey(type: Writing['type']): TranslationKey {
+    return `type.${type}`;
   }
 
   private plainText(markdown: string): string {

@@ -17,7 +17,7 @@ export interface SeoData {
 
 export const DEFAULT_SEO: SeoData = {
   title: 'HD — Hugues-Devallois',
-  description: 'Hugues-Devallois — Software Engineer & Screenwriter. Building systems and writing stories.',
+  description: 'Hugues-Devallois — Ingénieur logiciel & scénariste. Je construis des systèmes et j’écris des histoires.',
   path: '/',
   type: 'website',
 };

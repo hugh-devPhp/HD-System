@@ -6,9 +6,9 @@
 
   <div class="container">
     <div class="section-header">
-      <div class="section-label">Écriture</div>
-      <h2 class="section-title">Le carnet<span>.</span></h2>
-      <p class="section-sub">Des idées de films, des récits et des univers en construction.</p>
+      <div class="section-label">{{ 'stories.label' | t }}</div>
+      <h2 class="section-title">{{ 'stories.title' | t }}<span>.</span></h2>
+      <p class="section-sub">{{ 'stories.sub' | t }}</p>
     </div>
 
     <!-- Type filters -->
@@ -17,13 +17,13 @@
         class="filter-btn"
         [class.active]="activeFilter() === 'all'"
         (click)="setFilter('all')"
-      >Tout</button>
+      >{{ 'stories.all' | t }}</button>
       <button
         class="filter-btn"
         *ngFor="let type of types"
-        [class.active]="activeFilter() === type.value"
-        (click)="setFilter(type.value)"
-      >{{ type.label }}</button>
+        [class.active]="activeFilter() === type"
+        (click)="setFilter(type)"
+      >{{ pluralKey(type) | t }}</button>
     </div>
 
     <!-- Writing grid -->
@@ -35,7 +35,7 @@
       >
         <!-- Type badge -->
         <div class="story-type" [ngClass]="story.type">
-          {{ getTypeLabel(story.type) }}
+          {{ typeKey(story.type) | t }}
         </div>
 
         <!-- Story meta -->
@@ -43,7 +43,7 @@
           <span class="story-date">{{ story.created_at | date:'yyyy' }}</span>
           <span class="meta-dot"></span>
           <span class="story-status" [class.published]="story.status === 'published'">
-            {{ story.status }}
+            {{ statusKey(story.status) | t }}
           </span>
         </div>
 
@@ -59,7 +59,7 @@
         <!-- Read more hint -->
         <div class="story-footer">
           <span class="read-more">
-            Lire le récit
+            {{ 'stories.readMore' | t }}
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
@@ -71,7 +71,7 @@
     <ng-template #emptyState>
       <div class="empty-state">
         <div class="empty-icon">📽</div>
-        <p>Aucun récit dans cette catégorie pour le moment.</p>
+        <p>{{ 'stories.empty' | t }}</p>
       </div>
     </ng-template>
   </div>

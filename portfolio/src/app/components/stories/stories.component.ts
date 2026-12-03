@@ -1,12 +1,14 @@
 import { Component, Input, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '../../services/translate.pipe';
+import { TranslationKey } from '../../services/translations';
 import { RouterLink } from '@angular/router';
 import { Writing } from '../../services/portfolio-api.service';
 
 @Component({
   selector: 'app-stories',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, TranslatePipe],
   templateUrl: "./stories.component.html",
   styleUrls: ["./stories.component.scss"]
 })
@@ -19,12 +21,7 @@ export class StoriesComponent {
 
   activeFilter = signal<string>('all');
 
-  types = [
-    { value: 'film_idea', label: 'Film Ideas' },
-    { value: 'script',    label: 'Scripts' },
-    { value: 'synopsis',  label: 'Synopses' },
-    { value: 'article',   label: 'Articles' },
-  ];
+  types: Writing['type'][] = ['film_idea', 'script', 'synopsis', 'article'];
 
   frames = Array.from({ length: 20 }, (_, i) => String(i + 1).padStart(4, '0'));
 
@@ -35,7 +32,15 @@ export class StoriesComponent {
 
   setFilter(type: string) { this.activeFilter.set(type); }
 
-  getTypeLabel(type: string): string {
-    return this.types.find(t => t.value === type)?.label.replace(/s$/, '') ?? type;
+  typeKey(type: Writing['type']): TranslationKey {
+    return `type.${type}`;
+  }
+
+  pluralKey(type: Writing['type']): TranslationKey {
+    return `type.${type}.plural`;
+  }
+
+  statusKey(status: Writing['status']): TranslationKey {
+    return `status.${status}`;
   }
 }

@@ -1,15 +1,17 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '../../services/translate.pipe';
 
 @Component({
   selector: 'app-about',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: "./about.component.html",
   styleUrls: ["./about.component.scss"]
 })
 export class AboutComponent {
-  @Input() aboutText = `I exist at the intersection of logic and imagination. By day, I architect systems that solve real problems with clean, scalable code. By night, I craft narratives that explore what it means to be human.\n\nThis duality isn't a contradiction — it's the source of everything I create. The discipline of engineering sharpens my storytelling. The empathy of narrative writing deepens my engineering.\n\nEvery system I build tells a story. Every story I write follows a system.`;
+  /** Already localized by the parent page */
+  @Input() aboutText = '';
 
   get formattedText(): string {
     return this.aboutText

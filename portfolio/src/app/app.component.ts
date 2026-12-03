@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, afterNextRender, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar.component';
+import { I18nService } from './services/i18n.service';
 
 @Component({
   selector: 'app-root',
@@ -14,4 +15,10 @@ import { NavbarComponent } from './components/navbar/navbar.component';
     </main>
   `,
 })
-export class AppComponent {}
+export class AppComponent {
+  constructor() {
+    // The server renders the default language: switch to the saved one once hydrated
+    const i18n = inject(I18nService);
+    afterNextRender(() => i18n.restore());
+  }
+}

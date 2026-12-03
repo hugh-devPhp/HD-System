@@ -1,15 +1,17 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '../../services/translate.pipe';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: "./contact.component.html",
   styleUrls: ["./contact.component.scss"]
 })
 export class ContactComponent {
-  @Input() message = "Let's build something — or tell a story together.";
+  /** Already localized by the parent page */
+  @Input() message = '';
   @Input() email = 'contact@hugues-devallois.com';
   @Input() whatsapp = '+33600000000';
 

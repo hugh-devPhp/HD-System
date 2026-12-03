@@ -32,17 +32,22 @@ export class HomepageComponent implements OnInit {
   fieldDefs: Omit<ContentField, 'value'>[] = [
     { key: 'hero_title',    label: 'Hero Title',    hint: 'Usually "HD"', multiline: false },
     { key: 'hero_subtitle', label: 'Hero Subtitle', hint: 'Your name', multiline: false },
-    { key: 'tagline',       label: 'Tagline',       hint: 'Main catchphrase', multiline: false },
-    { key: 'hero_intro',    label: 'Hero Intro',    hint: 'Short cinematic sentence', multiline: true },
-    { key: 'about_text',    label: 'About Text',    hint: 'Narrative bio. Use \\n\\n for paragraphs.', multiline: true },
-    { key: 'contact_message', label: 'Contact Message', hint: 'Closing CTA message', multiline: true },
+    { key: 'tagline',       label: 'Tagline (FR)',  hint: 'Main catchphrase', multiline: false },
+    { key: 'tagline_en',    label: 'Tagline (EN)',  hint: 'English version', multiline: false },
+    { key: 'hero_intro',    label: 'Hero Intro (FR)', hint: 'Short cinematic sentence', multiline: true },
+    { key: 'hero_intro_en', label: 'Hero Intro (EN)', hint: 'English version', multiline: true },
+    { key: 'about_text',    label: 'About Text (FR)', hint: 'Narrative bio. Use \\n\\n for paragraphs.', multiline: true },
+    { key: 'about_text_en', label: 'About Text (EN)', hint: 'English version', multiline: true },
+    { key: 'contact_message',    label: 'Contact Message (FR)', hint: 'Closing CTA message', multiline: true },
+    { key: 'contact_message_en', label: 'Contact Message (EN)', hint: 'English version', multiline: true },
     { key: 'email',    label: 'Email',    hint: 'Public email address', multiline: false },
     { key: 'whatsapp', label: 'WhatsApp', hint: 'With country code, e.g. +33600000000', multiline: false },
   ];
 
-  heroFields    = () => this.fields().filter(f => ['hero_title','hero_subtitle','tagline','hero_intro'].includes(f.key));
-  aboutFields   = () => this.fields().filter(f => ['about_text'].includes(f.key));
-  contactFields = () => this.fields().filter(f => ['contact_message','email','whatsapp'].includes(f.key));
+  // Translatable texts: `<key>` is French, `<key>_en` English (the portfolio falls back to the other one when empty)
+  heroFields    = () => this.fields().filter(f => ['hero_title','hero_subtitle','tagline','tagline_en','hero_intro','hero_intro_en'].includes(f.key));
+  aboutFields   = () => this.fields().filter(f => ['about_text','about_text_en'].includes(f.key));
+  contactFields = () => this.fields().filter(f => ['contact_message','contact_message_en','email','whatsapp'].includes(f.key));
 
   ngOnInit() {
     this.api.getHomepage().subscribe({

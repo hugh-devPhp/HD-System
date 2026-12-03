@@ -18,7 +18,7 @@
 
     <!-- Name -->
     <div class="hero-name animate-in" style="animation-delay: 0.3s">
-      <span class="name-label">Hugues-Devallois <span class="availability"><i></i> Disponible pour projets</span></span>
+      <span class="name-label">Hugues-Devallois <span class="availability"><i></i> {{ 'hero.available' | t }}</span></span>
     </div>
 
     <!-- Tagline -->
@@ -34,18 +34,18 @@
     <!-- CTAs -->
     <div class="hero-cta animate-in" style="animation-delay: 0.9s">
       <a href="#projects" class="btn btn-primary">
-        <span>Découvrir mes projets</span>
+        <span>{{ 'hero.ctaProjects' | t }}</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
       </a>
-      <a href="#contact" class="btn btn-outline">Me contacter</a>
+      <a href="#contact" class="btn btn-outline">{{ 'hero.ctaContact' | t }}</a>
     </div>
 
     <!-- Scroll indicator -->
     <div class="scroll-indicator animate-in" style="animation-delay: 1.2s">
       <div class="scroll-line"></div>
-      <span>SCROLL</span>
+      <span>{{ 'hero.scroll' | t }}</span>
     </div>
   </div>
 </section>
