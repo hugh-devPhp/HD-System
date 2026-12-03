@@ -6,9 +6,9 @@
 
   <div class="container">
     <div class="section-header">
-      <div class="section-label">Storytelling</div>
-      <h2 class="section-title">The Archive</h2>
-      <p class="section-sub">A library of cinematic ideas, narratives, and worlds in development.</p>
+      <div class="section-label">Écriture</div>
+      <h2 class="section-title">Le carnet<span>.</span></h2>
+      <p class="section-sub">Des idées de films, des récits et des univers en construction.</p>
     </div>
 
     <!-- Type filters -->
@@ -17,7 +17,7 @@
         class="filter-btn"
         [class.active]="activeFilter() === 'all'"
         (click)="setFilter('all')"
-      >All</button>
+      >Tout</button>
       <button
         class="filter-btn"
         *ngFor="let type of types"
@@ -59,7 +59,7 @@
         <!-- Read more hint -->
         <div class="story-footer">
           <span class="read-more">
-            Read more
+            Lire le récit
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
@@ -71,7 +71,7 @@
     <ng-template #emptyState>
       <div class="empty-state">
         <div class="empty-icon">📽</div>
-        <p>No stories found in this category.</p>
+        <p>Aucun récit dans cette catégorie pour le moment.</p>
       </div>
     </ng-template>
   </div>

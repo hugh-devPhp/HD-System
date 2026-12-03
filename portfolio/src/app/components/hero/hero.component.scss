@@ -6,6 +6,7 @@
   overflow: hidden;
   background: #080808;
 }
+.hero::after { content: 'HD / PORTFOLIO'; position:absolute; right:clamp(1.25rem,5vw,5rem); bottom:2rem; color:rgba(255,255,255,.22); font: .65rem 'DM Mono',monospace; letter-spacing:.18em; }
 
 /* Grid background */
 .hero-grid {
@@ -97,6 +98,8 @@
   text-transform: uppercase;
   color: rgba(255,255,255,0.4);
 }
+.availability { display:inline-flex; align-items:center; gap:.5rem; margin-left:1rem; color:rgba(255,255,255,.58); letter-spacing:.08em; }
+.availability i { width:7px;height:7px;border-radius:50%;background:#61c98b;box-shadow:0 0 12px #61c98b; }
 
 /* Tagline */
 .hero-tagline {
@@ -161,4 +164,5 @@
 
 @media (max-width: 768px) {
   .hero-tagline { font-size: 2.2rem; }
+  .availability { display:flex; justify-content:center; margin:.8rem 0 0; }
 }

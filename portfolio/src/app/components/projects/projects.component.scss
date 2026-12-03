@@ -3,6 +3,7 @@
   background: #0D0D0D;
   position: relative;
 }
+.section-title span { color:#D4001A; }
 
 .section-header {
   margin-bottom: 4rem;
@@ -21,7 +22,7 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 1.5rem;
 }
 
@@ -30,7 +31,8 @@
   background: #111111;
   border: 1px solid rgba(255,255,255,0.06);
   border-radius: 8px;
-  padding: 1.75rem;
+  padding: 2rem;
+  min-height: 260px;
   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
   animation: fadeUp 0.6s ease forwards;

@@ -5,14 +5,15 @@
         </a>
 
         <div class="nav-links" [class.open]="menuOpen()">
-            <a routerLink="/" fragment="about" (click)="closeMenu()">About</a>
-            <a routerLink="/" fragment="projects" (click)="closeMenu()">Projects</a>
-            <a routerLink="/" fragment="stories" (click)="closeMenu()">Stories</a>
+            <a routerLink="/" fragment="about" (click)="closeMenu()">À propos</a>
+            <a routerLink="/" fragment="projects" (click)="closeMenu()">Projets</a>
+            <a routerLink="/" fragment="stories" (click)="closeMenu()">Écriture</a>
             <a routerLink="/" fragment="contact" (click)="closeMenu()" class="nav-cta">Contact</a>
         </div>
         <!-- Colle ce bloc juste avant <button class="nav-burger"> -->
         <button class="theme-toggle" (click)="theme.toggle()"
-            [title]="theme.theme() === 'dark' ? 'Mode clair' : 'Mode sombre'">
+            [title]="theme.theme() === 'dark' ? 'Mode clair' : 'Mode sombre'"
+            [attr.aria-label]="theme.theme() === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre'">
             <!-- Icône soleil (mode clair) -->
             <svg *ngIf="theme.theme() === 'dark'" width="16" height="16" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2">
@@ -32,7 +33,7 @@
                 <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
             </svg>
         </button>
-        <button class="nav-burger" (click)="toggleMenu()" [class.active]="menuOpen()" aria-label="Menu">
+        <button class="nav-burger" (click)="toggleMenu()" [class.active]="menuOpen()" [attr.aria-expanded]="menuOpen()" aria-label="Ouvrir le menu">
             <span></span><span></span><span></span>
         </button>
     </div>
