@@ -44,6 +44,11 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
 }
+html { scroll-padding-top: 5rem; }
+:focus-visible { outline: 2px solid var(--brand-red); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
 
 body {
   background-color: var(--bg-void);
@@ -764,4 +769,86 @@ body::after {
 :root[data-theme="light"] .footer-brand,
 :root[data-theme="light"] .footer-copy {
   color: rgba(10,10,10,0.28) !important;
+}
+
+/* ─── READABLE SECONDARY TEXT ────────────────────────────── */
+:root:not([data-theme="light"]) {
+  --white-50: rgba(255,255,255,0.72);
+  --white-20: rgba(255,255,255,0.48);
+}
+
+:root:not([data-theme="light"]) .name-label,
+:root:not([data-theme="light"]) .identity-desc,
+:root:not([data-theme="light"]) .stat-label,
+:root:not([data-theme="light"]) .section-sub,
+:root:not([data-theme="light"]) .project-desc,
+:root:not([data-theme="light"]) .tech-tag,
+:root:not([data-theme="light"]) .story-excerpt,
+:root:not([data-theme="light"]) .story-meta,
+:root:not([data-theme="light"]) .contact-message,
+:root:not([data-theme="light"]) .whatsapp-btn,
+:root:not([data-theme="light"]) .footer-brand,
+:root:not([data-theme="light"]) .footer-copy,
+:root:not([data-theme="light"]) .empty-state {
+  color: #B8B8B8 !important;
+}
+
+:root:not([data-theme="light"]) .hero-intro,
+:root:not([data-theme="light"]) .narrative-text,
+:root:not([data-theme="light"]) .story-lead,
+:root:not([data-theme="light"]) .story-body {
+  color: #D0D0D0;
+}
+:root:not([data-theme="light"]) .availability {
+  color: #F0F0F0 !important;
+}
+
+:root:not([data-theme="light"]) .scroll-indicator,
+:root:not([data-theme="light"]) .story-status.published,
+:root:not([data-theme="light"]) .read-more,
+:root:not([data-theme="light"]) .section-label,
+:root:not([data-theme="light"]) .project-badge span,
+:root:not([data-theme="light"]) .story-type.film_idea {
+  color: #FF5367;
+}
+:root:not([data-theme="light"]) .text-red,
+:root:not([data-theme="light"]) .stat-value,
+:root:not([data-theme="light"]) .section-title span,
+:root:not([data-theme="light"]) .project-icon,
+:root:not([data-theme="light"]) .identity-icon,
+:root:not([data-theme="light"]) .title-accent,
+:root:not([data-theme="light"]) .back-link:hover {
+  color: #FF5367 !important;
+}
+
+:root[data-theme="light"] .nav-links a,
+:root[data-theme="light"] .name-label,
+:root[data-theme="light"] .hero-intro,
+:root[data-theme="light"] .identity-desc,
+:root[data-theme="light"] .stat-label,
+:root[data-theme="light"] .section-sub,
+:root[data-theme="light"] .project-desc,
+:root[data-theme="light"] .tech-tag,
+:root[data-theme="light"] .icon-link,
+:root[data-theme="light"] .filter-btn,
+:root[data-theme="light"] .story-excerpt,
+:root[data-theme="light"] .story-meta,
+:root[data-theme="light"] .contact-message,
+:root[data-theme="light"] .footer-brand,
+:root[data-theme="light"] .footer-copy,
+:root[data-theme="light"] .empty-state,
+:root[data-theme="light"] .empty-state p {
+  color: #555555 !important;
+}
+
+:root[data-theme="light"] .scroll-indicator,
+:root[data-theme="light"] blockquote {
+  color: #555555 !important;
+}
+:root[data-theme="light"] .story-page .story-meta,
+:root[data-theme="light"] .story-page .story-lead {
+  color: #555555 !important;
+}
+:root[data-theme="light"] .availability {
+  color: #444444 !important;
 }
