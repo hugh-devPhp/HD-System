@@ -54,6 +54,15 @@
     color: #fff;
 }
 
+// Component styles outrank the global light-theme rules, so the light variant lives here
+:host-context([data-theme="light"]) .nav-links a:not(.nav-cta) {
+    color: rgba(10, 10, 10, 0.55);
+}
+
+:host-context([data-theme="light"]) .nav-links a:not(.nav-cta):hover {
+    color: #0A0A0A;
+}
+
 .nav-links .nav-cta {
     color: #D4001A;
     border: 1px solid rgba(212, 0, 26, 0.4);
