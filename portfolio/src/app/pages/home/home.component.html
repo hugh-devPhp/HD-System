@@ -1,12 +1,12 @@
 <app-hero
-  [tagline]="content['tagline'] || 'Engineer of Systems. Writer of Stories.'"
-  [intro]="content['hero_intro'] || 'I build software that works and write stories that matter. Two crafts. One vision.'"
+  [tagline]="text('tagline', 'hero.tagline')"
+  [intro]="text('hero_intro', 'hero.intro')"
 ></app-hero>
 
 <div class="divider"></div>
 
 <app-about
-  [aboutText]="content['about_text'] || ''"
+  [aboutText]="text('about_text', 'about.text')"
 ></app-about>
 
 <div class="divider"></div>
@@ -18,7 +18,7 @@
 <app-stories [writings]="writings"></app-stories>
 
 <app-contact
-  [message]="content['contact_message'] || ''"
+  [message]="text('contact_message', 'contact.message')"
   [email]="content['email'] || ''"
   [whatsapp]="content['whatsapp'] || ''"
 ></app-contact>

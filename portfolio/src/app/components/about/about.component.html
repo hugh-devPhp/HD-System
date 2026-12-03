@@ -3,7 +3,7 @@
     <div class="about-grid">
       <!-- Left: identity blocks -->
       <div class="about-identity">
-        <div class="section-label">À propos</div>
+        <div class="section-label">{{ 'about.label' | t }}</div>
 
         <div class="identity-card engineer">
           <div class="identity-icon">
@@ -12,8 +12,8 @@
             </svg>
           </div>
           <div>
-            <div class="identity-label">Ingénieur logiciel</div>
-            <div class="identity-desc">Systèmes · API · architecture</div>
+            <div class="identity-label">{{ 'about.engineer' | t }}</div>
+            <div class="identity-desc">{{ 'about.engineerDesc' | t }}</div>
           </div>
         </div>
 
@@ -26,20 +26,20 @@
             </svg>
           </div>
           <div>
-            <div class="identity-label">Scénariste</div>
-            <div class="identity-desc">Idées · scénarios · récits</div>
+            <div class="identity-label">{{ 'about.writer' | t }}</div>
+            <div class="identity-desc">{{ 'about.writerDesc' | t }}</div>
           </div>
         </div>
 
         <div class="about-stats">
           <div class="stat">
             <div class="stat-value">∞</div>
-            <div class="stat-label">Récits en cours</div>
+            <div class="stat-label">{{ 'about.statStories' | t }}</div>
           </div>
           <div class="stat-divider"></div>
           <div class="stat">
             <div class="stat-value">01</div>
-            <div class="stat-label">Univers</div>
+            <div class="stat-label">{{ 'about.statUniverse' | t }}</div>
           </div>
         </div>
       </div>
@@ -52,7 +52,7 @@
         <div class="about-quote">
           <div class="quote-bar"></div>
           <blockquote>
-            Chaque système raconte une histoire.<br/>Chaque histoire suit sa logique.
+            {{ 'about.quote1' | t }}<br/>{{ 'about.quote2' | t }}
           </blockquote>
         </div>
       </div>

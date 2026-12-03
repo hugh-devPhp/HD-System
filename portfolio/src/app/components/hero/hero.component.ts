@@ -1,14 +1,16 @@
-import { Component, Input, OnInit, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '../../services/translate.pipe';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: "./hero.component.html",
   styleUrls: ["./hero.component.scss"]
 })
 export class HeroComponent {
-  @Input() tagline = 'Engineer of Systems. Writer of Stories.';
-  @Input() intro = 'I build software that works and write stories that matter. Two crafts. One vision.';
+  /** Already localized by the parent page */
+  @Input() tagline = '';
+  @Input() intro = '';
 }

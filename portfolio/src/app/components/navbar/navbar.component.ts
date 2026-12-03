@@ -2,11 +2,13 @@ import { Component, HostListener, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ThemeService } from '../../services/theme.service';
+import { I18nService } from '../../services/i18n.service';
+import { TranslatePipe } from '../../services/translate.pipe';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, TranslatePipe],
   templateUrl: "./navbar.component.html",
   styleUrls: ["./navbar.component.scss"]
 })
@@ -15,6 +17,7 @@ export class NavbarComponent {
   menuOpen = signal(false);
 
   theme = inject(ThemeService);
+  i18n = inject(I18nService);
 
   @HostListener('window:scroll')
   onScroll() {
