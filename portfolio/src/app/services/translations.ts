@@ -13,7 +13,8 @@ const fr = {
   'nav.darkMode': 'Mode sombre',
   'nav.enableLightMode': 'Activer le mode clair',
   'nav.enableDarkMode': 'Activer le mode sombre',
-  'nav.switchLang': 'Switch to English',
+  'nav.switchLang': 'Passer en anglais',
+  'hero.logoAlt': 'Logo HD',
 
   // Hero
   'hero.available': 'Disponible pour projets',
@@ -94,7 +95,8 @@ const en: Record<TranslationKey, string> = {
   'nav.darkMode': 'Dark mode',
   'nav.enableLightMode': 'Enable light mode',
   'nav.enableDarkMode': 'Enable dark mode',
-  'nav.switchLang': 'Passer en français',
+  'nav.switchLang': 'Switch to French',
+  'hero.logoAlt': 'HD logo',
 
   'hero.available': 'Available for projects',
   'hero.tagline': 'Engineer of Systems. Writer of Stories.',
