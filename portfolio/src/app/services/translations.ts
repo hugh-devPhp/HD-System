@@ -34,7 +34,7 @@ const fr = {
   'about.statUniverse': 'Univers',
   'about.quote1': 'Chaque système raconte une histoire.',
   'about.quote2': 'Chaque histoire suit sa logique.',
-  'about.text': 'J’évolue à la croisée de la logique et de l’imagination. Le jour, je conçois des systèmes qui résolvent de vrais problèmes avec un code propre et évolutif. La nuit, j’écris des récits qui explorent ce que signifie être humain.\n\nCette dualité n’est pas une contradiction : c’est la source de tout ce que je crée. La rigueur de l’ingénierie aiguise mon écriture. L’empathie du récit approfondit mon ingénierie.\n\nChaque système que je construis raconte une histoire. Chaque histoire que j’écris suit un système.',
+  'about.text': 'J’évolue à la croisée de la logique et de l’imagination. Le jour, je conçois des systèmes qui résolvent de vrais problèmes avec un code propre et évolutif. La nuit, j’écris des récits qui explorent ce que signifie être humain.\n\nCette dualité n’est pas une contradiction : c’est la source de tout ce que je crée. La rigueur de l’ingénierie aiguise mon écriture. L’empathie du récit approfondit mon ingénierie.\n\nChaque système que je construis raconte une histoire. Chaque histoire que j’écris suit un système bien défini.',
 
   // Projects
   'projects.label': 'Ingénierie',
